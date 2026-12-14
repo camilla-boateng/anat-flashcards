@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANAT 1009 — Final Exam Master Anki (All 110 Qs)</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 14px 36px -10px rgba(15, 23, 42, 0.09), 0 4px 12px -4px rgba(15, 23, 42, 0.05)',
+            'card-dark': '0 18px 40px -10px rgba(0, 0, 0, 0.5), 0 4px 12px -4px rgba(0, 0, 0, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 3D Flashcard Flip Mechanics */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 345px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    @media (min-width: 640px) {
+      .card-inner {
+        min-height: 390px;
+      }
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth entrance for each new card */
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card-pop {
+      animation: cardPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Clean subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-50/70 via-slate-50 to-purple-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/25 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased transition-colors duration-300 selection:bg-indigo-200 dark:selection:bg-indigo-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 shrink-0">
+          <!-- Academic Cap / Tutor Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">ANAT 1009 Final Exam Master Anki</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">All 110 Exam Qs • 179 Crisp Atomic Cards</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <button id="btn-undo" onclick="undoLastAction()" disabled
+          title="Undo last rating (Z)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+          </svg>
+          <span class="hidden sm:inline">Undo</span>
+        </button>
+
+        <button onclick="openBrowseModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <span>Deck</span>
+        </button>
+
+        <button onclick="openResetModal()"
+          title="Reset progress"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+        </button>
+
+        <button onclick="toggleDarkMode()"
+          title="Toggle theme"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Study Container -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-5">
+
+    <!-- Exam Blueprint Filter Pills (Ordered by Highest Question Weight!) -->
+    <section aria-label="Exam Topic Filters" class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+      <button onclick="setFilter('all')" data-filter="all" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('sata')" data-filter="sata" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Cardio')" data-filter="Cardio" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Endocrine')" data-filter="Endocrine" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Digestive')" data-filter="Digestive" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Reproduction')" data-filter="Reproduction" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Nervous')" data-filter="Nervous" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Resp/AB')" data-filter="Resp/AB" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Lymphatic')" data-filter="Lymphatic" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Urinary')" data-filter="Urinary" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Skel/Muscle')" data-filter="Skel/Muscle" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Intro')" data-filter="Intro" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+      <button onclick="setFilter('Tissues/Skin')" data-filter="Tissues/Skin" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition"></button>
+    </section>
+
+    <!-- Anki Status Bar: New / Learning / Review + Mastery Progress -->
+    <section class="bg-white/90 dark:bg-slate-900/85 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <!-- Classic Anki 3-Color Queue Counters -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">New</span>
+            <span id="count-new" class="text-sm font-bold text-sky-600 dark:text-sky-400 tabular-nums">0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Learning</span>
+            <span id="count-learning" class="text-sm font-bold text-rose-600 dark:text-rose-400 tabular-nums">0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">To Review</span>
+            <span id="count-review" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0</span>
+          </div>
+        </div>
+
+        <!-- Session Stats -->
+        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <span>Reviewed: <strong id="stat-reviewed" class="text-slate-800 dark:text-slate-200 tabular-nums">0</strong></span>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <span>Mastered: <strong id="stat-mastered" class="text-indigo-600 dark:text-indigo-400 tabular-nums">0/179</strong></span>
+        </div>
+      </div>
+
+      <!-- Mastery Progress Bar -->
+      <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="mastery-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Active Flashcard Stage -->
+    <section id="study-stage" class="perspective-1200">
+      <div id="flashcard-wrapper" class="animate-card-pop">
+        <div id="flashcard-inner" onclick="flipCard()" class="card-inner cursor-pointer select-none">
+
+          <!-- FRONT OF CARD -->
+          <div class="card-face bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-card dark:shadow-card-dark p-6 sm:p-10 flex flex-col justify-between">
+            <!-- Card Top Meta -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="card-badge-front" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
+                  Cardio • 21 Exam Qs
+                </span>
+                <span id="card-sata-front" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+                  SATA Target
+                </span>
+              </div>
+              <span id="card-state-front" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
+                New
+              </span>
+            </div>
+
+            <!-- Question Text -->
+            <div class="my-auto py-8 text-center">
+              <p class="text-xs uppercase tracking-widest font-semibold text-slate-400 dark:text-slate-500 mb-3">Question</p>
+              <h2 id="card-front-text" class="text-xl sm:text-2xl md:text-[1.6rem] font-bold text-slate-900 dark:text-white leading-snug max-w-xl mx-auto">
+                Loading flashcard...
+              </h2>
+            </div>
+
+            <!-- Tap to Flip Hint -->
+            <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-400 dark:text-slate-500">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59" />
+              </svg>
+              <span>Tap card or press <kbd class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px]">Space</kbd> to show answer</span>
+            </div>
+          </div>
+
+          <!-- BACK OF CARD -->
+          <div class="card-face card-back bg-gradient-to-b from-white to-indigo-50/45 dark:from-slate-900 dark:to-indigo-950/20 border-2 border-indigo-200/80 dark:border-indigo-800/60 rounded-3xl shadow-card dark:shadow-card-dark p-6 sm:p-10 flex flex-col justify-between">
+            <!-- Card Top Meta -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="card-badge-back" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">
+                  Cardio • 21 Exam Qs
+                </span>
+                <span id="card-sata-back" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+                  SATA Target
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Answer
+              </span>
+            </div>
+
+            <!-- Answer Content -->
+            <div class="my-auto py-5 text-center">
+              <p id="card-question-recap" class="text-xs sm:text-sm text-slate-400 dark:text-slate-500 mb-3.5 max-w-lg mx-auto line-clamp-2"></p>
+              <div id="card-back-text" class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white leading-snug max-w-xl mx-auto">
+                Answer goes here
+              </div>
+              <div id="card-tip-wrap" class="mt-4 hidden">
+                <p id="card-tip-text" class="inline-block text-xs sm:text-sm text-indigo-900 dark:text-indigo-200 bg-indigo-50/90 dark:bg-indigo-950/60 px-3.5 py-2 rounded-xl border border-indigo-200/70 dark:border-indigo-900/60 max-w-lg leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Bottom Helper -->
+            <div class="text-center text-xs text-slate-400 dark:text-slate-500">
+              How well did you recall this?
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Controls Below Card -->
+      <div class="mt-6">
+        <!-- Show Answer Button (visible before flip) -->
+        <div id="show-answer-wrap" class="flex justify-center">
+          <button onclick="flipCard()" class="w-full sm:w-auto sm:min-w-[240px] px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-base shadow-lg shadow-indigo-500/25 transition">
+            Show Answer
+          </button>
+        </div>
+
+        <!-- Anki 4-Button Rating Bar (visible after flip) -->
+        <div id="rating-buttons-wrap" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button onclick="rateCard('again')" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/70 active:scale-[0.97] transition">
+            <span class="text-sm font-bold text-rose-700 dark:text-rose-300">Again</span>
+            <span id="int-again" class="text-xs font-medium text-rose-500 dark:text-rose-400 mt-0.5">1m</span>
+            <span class="hidden sm:inline-block mt-1 text-[10px] font-mono text-rose-400/80 dark:text-rose-500">Key 1</span>
+          </button>
+
+          <button onclick="rateCard('hard')" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800/70 active:scale-[0.97] transition">
+            <span class="text-sm font-bold text-amber-700 dark:text-amber-300">Hard</span>
+            <span id="int-hard" class="text-xs font-medium text-amber-600 dark:text-amber-400 mt-0.5">5m</span>
+            <span class="hidden sm:inline-block mt-1 text-[10px] font-mono text-amber-500/80 dark:text-amber-500">Key 2</span>
+          </button>
+
+          <button onclick="rateCard('good')" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/70 active:scale-[0.97] transition">
+            <span class="text-sm font-bold text-emerald-700 dark:text-emerald-300">Good</span>
+            <span id="int-good" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">10m</span>
+            <span class="hidden sm:inline-block mt-1 text-[10px] font-mono text-emerald-500/80 dark:text-emerald-500">Key 3</span>
+          </button>
+
+          <button onclick="rateCard('easy')" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800/70 active:scale-[0.97] transition">
+            <span class="text-sm font-bold text-sky-700 dark:text-sky-300">Easy</span>
+            <span id="int-easy" class="text-xs font-medium text-sky-600 dark:text-sky-400 mt-0.5">4d</span>
+            <span class="hidden sm:inline-block mt-1 text-[10px] font-mono text-sky-500/80 dark:text-sky-500">Key 4</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waiting / Session Complete State -->
+    <section id="empty-stage" class="hidden bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-card dark:shadow-card-dark p-8 sm:p-12 text-center">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <h2 id="empty-title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">All caught up!</h2>
+      <p id="empty-subtitle" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
+        You've reviewed every due card in this deck.
+      </p>
+
+      <!-- Live Countdown Badge when learning cards are coming back soon -->
+      <div id="countdown-box" class="hidden mb-6 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span id="countdown-text">Next learning card returns in 0:45</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-pull-next" onclick="studyNextEarly()" class="hidden px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition">
+          Review Next Card Now
+        </button>
+        <button onclick="cramAllFiltered()" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition">
+          Cram All Cards Again
+        </button>
+      </div>
+    </section>
+
+    <!-- Subtle Footer Tip -->
+    <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-2 pb-6">
+      All 110 Final Exam Qs covered (Test 3: 75 Qs + Test 1/2: 35 Qs) • Filters ordered by exam weight • Progress auto-saves.
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Toast message
+  </div>
+
+  <!-- Browse Deck Modal -->
+  <div id="browse-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Master Deck Browser (179 Cards)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">ANAT 1009 Final Exam — Lectures 1 to 14</p>
+        </div>
+        <button onclick="closeBrowseModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 py-3 border-b border-slate-100 dark:border-slate-800/80">
+        <input id="browse-search" type="text" oninput="renderBrowseList()" placeholder="Search cranial nerves, ABGs, sarcomere, hormones, valves, regions..."
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div id="browse-list" class="p-4 sm:p-6 overflow-y-auto space-y-2.5 flex-1">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-sm p-6 text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Reset All Progress?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+        All 179 Final Exam flashcards will return to "New" and your spaced repetition intervals will be cleared.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-md shadow-rose-500/20 transition">
+          Reset Deck
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. MASTER FINAL EXAM FLASHCARD DATA (179 Crisp, Atomic Cards)
+     *    One clear prompt -> one short answer, weighted to all 110 exam Qs:
+     *    - Cardio (21 Qs -> 37 cards)      - Endocrine (14 Qs -> 21 cards)
+     *    - Digestive (13 Qs -> 19 cards)   - Reproduction (13 Qs -> 19 cards)
+     *    - Nervous (11 Qs -> 21 cards)     - Resp/AB (9 Qs -> 19 cards)
+     *    - Lymphatic (7 Qs -> 10 cards)    - Urinary (7 Qs -> 10 cards)
+     *    - Skel/Muscle (6 Qs -> 10 cards)  - Intro (5 Qs -> 7 cards)
+     *    - Tissues/Skin (4 Qs -> 6 cards)
+     * =========================================================================
+     */
+    const BASE_CARDS = [
+      // =======================================================================
+      // 1. CARDIOVASCULAR SYSTEM — 21 EXAM Qs (37 Atomic Cards)
+      // =======================================================================
+      {
+        id: 1,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What tissue type is blood?',
+        back: 'The only fluid connective tissue in the body.',
+        tip: 'Classic exam question—never pick epithelial or muscle.'
+      },
+      {
+        id: 2,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What percentage of blood is plasma vs. formed elements?',
+        back: 'Plasma: 55%  |  Formed elements: 45%.',
+        tip: 'Memory Trick: "Fifty-five Liquid, Forty-five Formed."'
+      },
+      {
+        id: 3,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What are normal blood pH and temperature?',
+        back: 'pH 7.35–7.45  |  ~38°C.',
+        tip: 'Adult volume: 4–5 L (F), 5–6 L (M).'
+      },
+      {
+        id: 4,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which plasma protein makes up the largest percentage?',
+        back: 'Albumins (58%).',
+        tip: 'Globulins = 38%; Fibrinogen = 4%.'
+      },
+      {
+        id: 5,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Where does adult hematopoiesis usually occur?',
+        back: 'Red bone marrow.',
+        tip: 'Spleen, liver, and lymph nodes may also help if needed.'
+      },
+      {
+        id: 6,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What are the two steps of hematopoiesis, in order?',
+        back: '1. Proliferation (cell division) → 2. Differentiation (specialization).',
+        tip: 'Divide first, specialize second.'
+      },
+      {
+        id: 7,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'Do mature RBCs have a nucleus, and how long do they live?',
+        back: 'NO nucleus or organelles; live ~120 days (cannot repair).',
+        tip: 'SATA Trap: 7.5 µm, biconcave, flexible, ~97% hemoglobin.'
+      },
+      {
+        id: 8,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which hormone triggers RBC production when O₂ is low?',
+        back: 'Erythropoietin (EPO), made mainly by the kidneys.',
+        tip: 'Erythrocyte = cell; Erythropoietin = hormone.'
+      },
+      {
+        id: 9,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which WBC is most abundant and arrives first at an infection?',
+        back: 'Neutrophil (PMN).',
+        tip: 'Phagocyte; dead neutrophils are removed as pus.'
+      },
+      {
+        id: 10,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which WBC acts against parasitic worms?',
+        back: 'Eosinophil.',
+        tip: 'Also removes histamine & immune complexes.'
+      },
+      {
+        id: 11,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which WBC is the "mast cell of blood" that starts acute inflammation?',
+        back: 'Basophil.',
+        tip: 'Releases histamine and pro-inflammatory chemicals.'
+      },
+      {
+        id: 12,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which WBCs produce antibodies?',
+        back: 'B lymphocytes (plasma cells).',
+        tip: 'Part of adaptive immunity.'
+      },
+      {
+        id: 13,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which WBC arrives late (3–7 days) and becomes a macrophage?',
+        back: 'Monocyte.',
+        tip: 'Increases in chronic infection.'
+      },
+      {
+        id: 14,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'What are platelets made from, and do they have a nucleus?',
+        back: 'Megakaryocyte fragments; NO nucleus (live 5–10 days).',
+        tip: 'SATA Check: Regulated by thrombopoietin (liver); release ADP & serotonin.'
+      },
+      {
+        id: 15,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What are the 3 overlapping steps of hemostasis, in order?',
+        back: '1. Vascular spasm → 2. Platelet plug → 3. Coagulation (fibrin clot).',
+        tip: 'Clot retraction stabilizes the clot in 30–60 min.'
+      },
+      {
+        id: 16,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which enzyme is the key "clot-buster" in fibrinolysis?',
+        back: 'Plasmin.',
+        tip: 'Digests fibrin to dissolve the clot after healing.'
+      },
+      {
+        id: 17,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Why do healthy endothelial cells produce prostacyclin?',
+        back: 'Opposes platelet adhesion where blood flow is normal.',
+        tip: 'Prevents unwanted clots in healthy vessels.'
+      },
+      {
+        id: 18,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'What antigens and antibodies does Type A blood have?',
+        back: 'A antigen on RBCs  |  Anti-B antibodies in plasma.',
+        tip: 'Type B is the exact opposite (B antigen, anti-A).'
+      },
+      {
+        id: 19,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'Which blood type is the universal donor vs. universal recipient?',
+        back: 'Universal donor: Type O  |  Universal recipient: Type AB.',
+        tip: 'SATA Check: Type O has no A/B antigens; Type AB has no anti-A/anti-B.'
+      },
+      {
+        id: 20,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What happens during a mismatched blood transfusion?',
+        back: 'Agglutination (clumping) and hemolysis (RBC breakdown).',
+        tip: 'Recipient plasma antibodies attack donor RBC antigens.'
+      },
+      {
+        id: 21,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'Name the 3 layers of the heart wall (outer to inner).',
+        back: 'Epicardium, Myocardium, Endocardium.',
+        tip: 'SATA Trap: Fibrous pericardium is the outer covering, NOT a heart wall layer!'
+      },
+      {
+        id: 22,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Why is the left ventricle wall much thicker than the right?',
+        back: 'It pumps blood to the entire body (high pressure).',
+        tip: 'Right ventricle only pumps to the nearby lungs.'
+      },
+      {
+        id: 23,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Name the right AV valve and the left AV valve.',
+        back: 'Right: Tricuspid  |  Left: Bicuspid (Mitral).',
+        tip: 'Memory Trick: "Tri = Right, Bi = Left."'
+      },
+      {
+        id: 24,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What do the chordae tendineae do?',
+        back: 'Stop AV valve flaps from turning inside out.',
+        tip: 'Like parachute cords attached to papillary muscles.'
+      },
+      {
+        id: 25,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which vessels carry O₂-rich blood from the lungs to the left atrium?',
+        back: 'The 4 pulmonary veins.',
+        tip: 'Exam Trap: Pulmonary veins carry O₂-RICH blood!'
+      },
+      {
+        id: 26,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Where do the coronary arteries branch from?',
+        back: 'The ascending aorta, just above the aortic valve.',
+        tip: 'They supply the myocardium; cardiac veins drain to the coronary sinus → RA.'
+      },
+      {
+        id: 27,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What two junctions are inside cardiac intercalated discs?',
+        back: 'Desmosomes (strength) and Gap junctions (electrical signals).',
+        tip: 'Lets cardiac muscle cells beat together as one unit.'
+      },
+      {
+        id: 28,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What is the heart’s pacemaker and its normal firing rate?',
+        back: 'SA node — 60–100 beats/min.',
+        tip: 'Back-ups: AV node (40–60/min), Purkinje fibers (20–40/min).'
+      },
+      {
+        id: 29,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'State cardiac muscle RMP, depolarization ion, and plateau ion.',
+        back: 'RMP: −90 mV  |  Depol: fast Na⁺ in  |  Plateau: slow Ca²⁺ in.',
+        tip: 'SATA Trap: Ca²⁺ causes contraction & a long plateau (NOT 1 ms!).'
+      },
+      {
+        id: 30,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Why can cardiac muscle NOT sustain tetanic contraction?',
+        back: 'Contraction ends before the long refractory period ends.',
+        tip: 'Ensures the heart always relaxes to refill with blood.'
+      },
+      {
+        id: 31,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What do the P wave, QRS complex, and T wave represent?',
+        back: 'P: atrial depol  |  QRS: ventricular depol  |  T: ventricular repol.',
+        tip: '"P = Push atria, QRS = Quick ventricles, T = Tidy up."'
+      },
+      {
+        id: 32,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What causes the "lubb" vs. "dupp" heart sounds?',
+        back: '"Lubb": AV valves close  |  "Dupp": Semilunar valves close.',
+        tip: 'SL valves shut in early diastole because arterial pressure > ventricular pressure.'
+      },
+      {
+        id: 33,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What is the formula for Cardiac Output (and 75 bpm × 70 mL)?',
+        back: 'CO = HR × SV  →  5,250 mL/min.',
+        tip: 'SV = EDV − ESV (130 − 60 = 70 mL). Reserve = 4–5× (athletes 7–8×).'
+      },
+      {
+        id: 34,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'Which nerves speed up the heart vs. slow it down?',
+        back: 'Sympathetic cardiac accelerator nerves ↑ HR  |  Vagus (CN X) ↓ HR.',
+        tip: 'Controlled by the cardiovascular center in the medulla.'
+      },
+      {
+        id: 35,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What drives capillary filtration (out) vs. reabsorption (in)?',
+        back: 'Filtration (out): BHP (~20 L/day)  |  Reabsorption (in): BCOP (~17 L/day).',
+        tip: 'Capillaries are the site of all gas, nutrient, and waste exchange.'
+      },
+      {
+        id: 36,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: false,
+        front: 'What is the Blood Pressure formula and normal reading?',
+        back: 'BP = CO × PR  |  Normal: under 120/80.',
+        tip: '"Pump × Pipe." Vasoconstriction ↑ PR → ↑ BP.'
+      },
+      {
+        id: 37,
+        system: 'Cardio',
+        weight: '21 Qs',
+        sata: true,
+        front: 'Which hormone LOWERS blood pressure, and where is it made?',
+        back: 'ANP (atrial natriuretic peptide), made by heart atrial cells.',
+        tip: 'Epi/NE, Angiotensin II, ADH, and Aldosterone all RAISE BP.'
+      },
+
+      // =======================================================================
+      // 2. ENDOCRINE SYSTEM — 14 EXAM Qs (21 Atomic Cards)
+      // =======================================================================
+      {
+        id: 38,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'How do endocrine signals differ from nervous signals?',
+        back: 'Endocrine: hormones in blood, slower, longer lasting. Nervous: fast, short.',
+        tip: 'Endocrine = mail; Nervous = text message.'
+      },
+      {
+        id: 39,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'How do endocrine glands differ from exocrine glands?',
+        back: 'Endocrine: ductless, hormones into blood. Exocrine: ducts, fluids to surface.',
+        tip: 'ENDO = IN (blood); EXO = OUT (ducts).'
+      },
+      {
+        id: 40,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'How do large, water-soluble hormones exit circulation?',
+        back: 'Receptor-mediated transcytosis.',
+        tip: 'Endocrine glands also have fenestrated endothelium ("windows").'
+      },
+      {
+        id: 41,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'What happens in negative feedback once the desired effect occurs?',
+        back: 'The pathway that caused the effect shuts down.',
+        tip: 'Like a thermostat turning off once the target is reached.'
+      },
+      {
+        id: 42,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: true,
+        front: 'Where are STEROID hormone receptors located?',
+        back: 'Inside the cell (not on the membrane).',
+        tip: 'SATA Trap: Steroids are cholesterol-based, lipid-soluble, cross membranes, and alter genes.'
+      },
+      {
+        id: 43,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'Why do steroid hormones circulate bound to albumin?',
+        back: 'Makes them water-soluble for transport and reduces renal losses.',
+        tip: 'Albumin acts as a chaperone in the blood.'
+      },
+      {
+        id: 44,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'Where do PROTEIN hormones bind, and what is their second messenger?',
+        back: 'Outer cell surface receptors  |  Second messenger: cAMP.',
+        tip: '"Fat goes IN; Protein waits at the DOOR."'
+      },
+      {
+        id: 45,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'What carries hypothalamic releasing hormones to the anterior pituitary?',
+        back: 'The hypophyseal portal system.',
+        tip: 'Anterior = portal veins (blood); Posterior = hypophyseal tracts (neurons).'
+      },
+      {
+        id: 46,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: true,
+        front: 'Which 4 anterior pituitary hormones are TROPIC hormones?',
+        back: 'TSH (thyroid), ACTH (adrenal cortex), LH & FSH (gonads).',
+        tip: 'SATA Trap: "TALF." Growth hormone (GH) and Prolactin are NOT tropic!'
+      },
+      {
+        id: 47,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'Why is Prolactin NOT a tropic hormone?',
+        back: 'It acts directly on the breast (milk production), not on another gland.',
+        tip: 'GH is the most plentiful anterior pituitary hormone.'
+      },
+      {
+        id: 48,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'Does the posterior pituitary synthesize ADH and oxytocin?',
+        back: 'NO — hypothalamic neurons make them; posterior pituitary stores/releases them.',
+        tip: 'Classic exam trick question!'
+      },
+      {
+        id: 49,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'What triggers ADH release, and how does alcohol affect it?',
+        back: 'Triggered by high blood osmotic pressure; alcohol INHIBITS ADH (dehydration).',
+        tip: 'ADH acts on kidneys to conserve water and raises BP.'
+      },
+      {
+        id: 50,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'What are the targets and effects of Oxytocin?',
+        back: 'Uterus (contractions in delivery) and Breast (milk ejection).',
+        tip: 'Prolactin makes milk; Oxytocin ejects milk.'
+      },
+      {
+        id: 51,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: true,
+        front: 'How do T4 and T3 differ in iodine count, abundance, and potency?',
+        back: 'T4: 4 iodines, MORE ABUNDANT  |  T3: 3 iodines, ~4× MORE POTENT.',
+        tip: 'SATA Trap: Made by follicular cells to ↑ metabolic rate. T4 = Tank; T3 = Turbo.'
+      },
+      {
+        id: 52,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'Compare Calcitonin and PTH on blood calcium.',
+        back: 'Calcitonin (thyroid C cells): LOWERS Ca²⁺  |  PTH: RAISES Ca²⁺.',
+        tip: 'Calcitonin = Calm Ca²⁺ down; PTH = Pulls Ca²⁺ up (bone, kidney, gut).'
+      },
+      {
+        id: 53,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: true,
+        front: 'What does Aldosterone (adrenal cortex) do in the kidneys?',
+        back: 'Conserves Na⁺ & water (↑ BP), increases K⁺ loss, excretes H⁺.',
+        tip: 'SATA Trap: Aldosterone RAISES BP, never lowers it.'
+      },
+      {
+        id: 54,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'What are the main effects of Cortisol (adrenal cortex)?',
+        back: 'Main stress hormone; raises blood glucose; ANTI-inflammatory (reduces edema/pain).',
+        tip: 'Exam Trap: Cortisol is ANTI-inflammatory, not pro-inflammatory!'
+      },
+      {
+        id: 55,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'What does the adrenal medulla release during fight-or-flight?',
+        back: 'Epinephrine and norepinephrine (catecholamines).',
+        tip: 'Made by chromaffin cells under direct SNS control.'
+      },
+      {
+        id: 56,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: true,
+        front: 'Compare Insulin (beta cells) vs. Glucagon (alpha cells).',
+        back: 'Insulin: ↓ blood glucose (uptake & storage)  |  Glucagon: ↑ blood glucose (glycogen → glucose).',
+        tip: 'SATA Check: Insulin INHIBITS gluconeogenesis, fat breakdown, and protein breakdown.'
+      },
+      {
+        id: 57,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'How do Type 1 and Type 2 diabetes differ?',
+        back: 'Type 1: beta cell destruction (no insulin)  |  Type 2: insulin resistance.',
+        tip: 'Type 2 is linked to obesity and inactivity.'
+      },
+      {
+        id: 58,
+        system: 'Endocrine',
+        weight: '14 Qs',
+        sata: false,
+        front: 'Where is Secretin made, and what does it trigger?',
+        back: 'Small intestine (duodenum); triggers bile and pancreatic juice release.',
+        tip: 'Also know: Gastrin (stomach) → gastric juice; Leptin (fat) → suppresses appetite.'
+      },
+
+      // =======================================================================
+      // 3. DIGESTIVE SYSTEM — 13 EXAM Qs (19 Atomic Cards)
+      // =======================================================================
+      {
+        id: 59,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What are the breakdown products of carbs, lipids, and proteins?',
+        back: 'Carbs → sugars  |  Lipids → fatty acids + glycerol  |  Proteins → amino acids.',
+        tip: 'Proteins are used for energy only when carbs & fats run out.'
+      },
+      {
+        id: 60,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: true,
+        front: 'Name the 6 basic digestive processes in order.',
+        back: 'Ingestion, Secretion, Motility, Digestion, Absorption, Defecation.',
+        tip: 'SATA Check: Alimentary canal = tube; liver/pancreas/gallbladder = accessory organs.'
+      },
+      {
+        id: 61,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Does nutrient absorption occur in the oral cavity?',
+        back: 'NO — mechanical and chemical digestion only.',
+        tip: 'Chewed food + saliva = bolus.'
+      },
+      {
+        id: 62,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which teeth cut/tear vs. crush/grind?',
+        back: 'Incisors cut, Canines tear  |  Premolars & Molars crush and grind.',
+        tip: '32 adult teeth total.'
+      },
+      {
+        id: 63,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: true,
+        front: 'What digestive enzyme is in saliva, and what does it break down?',
+        back: 'Salivary amylase — breaks down starch.',
+        tip: 'SATA Trap: Saliva has water, mucus, antibodies, lysozyme, amylase—NO pepsin!'
+      },
+      {
+        id: 64,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which structure closes the larynx and trachea during swallowing?',
+        back: 'The epiglottis (involuntary pharyngeal phase).',
+        tip: 'Soft palate & uvula close the nasopharynx; esophagus moves food by peristalsis.'
+      },
+      {
+        id: 65,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Name the 4 layers of the GI wall from inside to outside.',
+        back: 'Mucosa → Submucosa → Muscularis → Serosa.',
+        tip: 'Memory Trick: "Men Sell Metal Scraps." Above diaphragm = adventitia.'
+      },
+      {
+        id: 66,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What does the submucosal plexus vs. myenteric plexus control?',
+        back: 'Submucosal: secretion  |  Myenteric: motility (peristalsis).',
+        tip: 'Both are part of the enteric nervous system (ENS).'
+      },
+      {
+        id: 67,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: true,
+        front: 'Compare visceral peritoneum vs. parietal peritoneum.',
+        back: 'Visceral: covers organs  |  Parietal: lines cavity walls.',
+        tip: 'SATA Check: Peritoneal cavity holds serous fluid; lesser omentum supports stomach.'
+      },
+      {
+        id: 68,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: true,
+        front: 'What is the stomach’s capacity, empty folds, and absorption level?',
+        back: '2–4 L (J-shaped, LUQ), rugae when empty, absorbs VERY LITTLE.',
+        tip: 'SATA Trap: Stomach does NOT absorb most nutrients—the small intestine does!'
+      },
+      {
+        id: 69,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What do Parietal, Chief, and G cells secrete in the stomach?',
+        back: 'Parietal: HCl  |  Chief: pepsinogen & lipase  |  G cells: gastrin.',
+        tip: 'Memory Trick: "PCGM" (Mucous cells = mucus).'
+      },
+      {
+        id: 70,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What activates pepsin in the stomach, and what causes vomiting?',
+        back: 'Low pH (HCl) activates pepsin  |  Vomiting = reverse peristalsis.',
+        tip: 'Food + gastric juice = chyme.'
+      },
+      {
+        id: 71,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Name the 3 parts of the small intestine in order.',
+        back: 'Duodenum → Jejunum → Ileum (~90% of nutrient absorption).',
+        tip: '"Please Don’t Jump In." Paneth cells secrete lysozyme.'
+      },
+      {
+        id: 72,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: true,
+        front: 'Which 3 structures increase small intestine surface area?',
+        back: 'Circular folds, Villi, and Microvilli (~600× increase).',
+        tip: 'SATA Trap: The colon has a smooth lining with NO villi!'
+      },
+      {
+        id: 73,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What vitamins do bacteria in the large intestine synthesize?',
+        back: 'Vitamins K and B12.',
+        tip: 'Large intestine absorbs water, ions, and vitamins; too long = constipation, too short = diarrhea.'
+      },
+      {
+        id: 74,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which anal sphincter is voluntary vs. involuntary?',
+        back: 'External: skeletal, VOLUNTARY  |  Internal: smooth, INVOLUNTARY.',
+        tip: 'Same rule as the urethral sphincters!'
+      },
+      {
+        id: 75,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What neutralizes acidic chyme in pancreatic juice?',
+        back: 'Bicarbonate (along with lipase, amylase, proteases, nuclease).',
+        tip: 'Exocrine acini make up 99% of the pancreas (1,200–1,500 mL/day).'
+      },
+      {
+        id: 76,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which vessel carries nutrient-rich blood from the gut to the liver?',
+        back: 'The hepatic portal vein.',
+        tip: 'Hepatic artery brings oxygenated blood; Kupffer cells = liver macrophages.'
+      },
+      {
+        id: 77,
+        system: 'Digestive',
+        weight: '13 Qs',
+        sata: true,
+        front: 'Where is bile made vs. stored, and what do bile salts do?',
+        back: 'Made by liver (alkaline); stored in gallbladder (not essential); bile salts EMULSIFY fats.',
+        tip: 'SATA Trap: Made by LIVER (not pancreas/gallbladder); emulsifies, does not chemically digest.'
+      },
+
+      // =======================================================================
+      // 4. REPRODUCTION SYSTEM — 13 EXAM Qs (19 Atomic Cards)
+      // =======================================================================
+      {
+        id: 78,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: true,
+        front: 'How many chromosomes are in a gamete vs. a zygote?',
+        back: 'Gamete: 23 (haploid)  |  Zygote: 46 (diploid).',
+        tip: 'SATA Check: Gonads (testes & ovaries) make gametes and sex hormones.'
+      },
+      {
+        id: 79,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What do the cremaster and dartos muscles do?',
+        back: 'Cremaster: elevates testes  |  Dartos: wrinkles scrotal skin.',
+        tip: 'Keep testes ~3°C below core temperature.'
+      },
+      {
+        id: 80,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What do seminiferous tubules vs. Leydig cells produce?',
+        back: 'Seminiferous tubules: sperm  |  Leydig (interstitial) cells: testosterone.',
+        tip: 'Each testis has 200–300 lobules.'
+      },
+      {
+        id: 81,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: true,
+        front: 'What are the main jobs of Sertoli cells?',
+        back: 'Blood-testis barrier (tight junctions), support sperm, make fluid, secrete inhibin.',
+        tip: 'SATA Trap: Sertoli cells do NOT make testosterone—Leydig cells do!'
+      },
+      {
+        id: 82,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'How does spermatogenesis differ from spermiogenesis?',
+        back: 'Spermatogenesis: whole process + meiosis (4 sperm)  |  Spermiogenesis: final shape change.',
+        tip: 'Sperm parts: Head (acrosome), Midpiece (mitochondria), Tail (flagellum).'
+      },
+      {
+        id: 83,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which cells do LH and FSH target in males?',
+        back: 'LH → Leydig cells (testosterone)  |  FSH → Sertoli cells (spermatogenesis).',
+        tip: 'Memory Trick: "LH = Leydig, FSH = Sertoli."'
+      },
+      {
+        id: 84,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What does Inhibin do when sperm count is sufficient?',
+        back: 'Inhibits FSH from the anterior pituitary.',
+        tip: 'Low sperm count → inhibin drops → FSH rises.'
+      },
+      {
+        id: 85,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: true,
+        front: 'When does prenatal testosterone masculinize the fetus?',
+        back: 'Around week 12.',
+        tip: 'SATA Check: Testosterone binds nuclear receptors to change gene activity.'
+      },
+      {
+        id: 86,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Trace sperm from the seminiferous tubule to the urethra.',
+        back: 'Tubule → Rete testis → Epididymis (4 cm) → Ductus deferens (45 cm) → Ejaculatory duct (2 cm) → Urethra.',
+        tip: 'Epididymis stores sperm 1–2 months; ejaculatory duct passes through prostate.'
+      },
+      {
+        id: 87,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'What are the 3 erectile tissue masses of the penis?',
+        back: 'Two corpora cavernosa and one corpus spongiosum (around urethra).',
+        tip: 'Fill with blood to produce an erection.'
+      },
+      {
+        id: 88,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Match Seminal vesicles, Prostate, and Bulbourethral glands to their secretions.',
+        back: 'Vesicles: fructose & prostaglandins  |  Prostate: PSA & seminalplasmin  |  Bulbourethral: alkaline mucus.',
+        tip: '"Vesicles = Fuel, Prostate = Protect, Bulbourethral = Lubricate."'
+      },
+      {
+        id: 89,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: true,
+        front: 'What sperm count per mL indicates male infertility?',
+        back: 'Below 20 million/mL (normal: 50–150 million/mL).',
+        tip: 'SATA Trap: Semen (2–5 mL, alkaline) is made MOSTLY by accessory glands, not testes!'
+      },
+      {
+        id: 90,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'How many oocytes are present at birth vs. mature in a lifetime?',
+        back: '~2 million at birth → ~400 mature (~40,000 at puberty).',
+        tip: 'Oogenesis makes 1 functional egg; polar bodies are discarded.'
+      },
+      {
+        id: 91,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Where does fertilization normally occur, and what sweeps up the ovum?',
+        back: 'Uterine (fallopian) tube (~10 cm)  |  Fimbriae sweep up the ovum.',
+        tip: 'Uterus is the site of implantation.'
+      },
+      {
+        id: 92,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: true,
+        front: 'Name the 3 layers of the uterine wall (outer to inner).',
+        back: 'Perimetrium, Myometrium (contracts in labour), Endometrium.',
+        tip: 'SATA Trap: Endometrium is the INNER layer (perimetrium is outer).'
+      },
+      {
+        id: 93,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which endometrial stratum is shed vs. permanent?',
+        back: 'Stratum functionalis is SHED  |  Stratum basalis is PERMANENT.',
+        tip: 'Basalis regenerates the functionalis after menstruation.'
+      },
+      {
+        id: 94,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Why is the vaginal environment acidic?',
+        back: 'Glycogen stored in the mucosa is broken down into acid.',
+        tip: 'Helps defend against bacteria.'
+      },
+      {
+        id: 95,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: false,
+        front: 'Which hormone makes milk vs. ejects milk?',
+        back: 'Prolactin MAKES milk  |  Oxytocin EJECTS milk.',
+        tip: 'Mammary glands are modified sweat glands.'
+      },
+      {
+        id: 96,
+        system: 'Reproduction',
+        weight: '13 Qs',
+        sata: true,
+        front: 'What triggers ovulation, when does progesterone peak, and what do pregnancy tests detect?',
+        back: 'LH surge (~day 13) → ovulation  |  Progesterone peaks ~day 22  |  Tests detect hCG.',
+        tip: 'SATA Trap: Progesterone peaks LATE (secretory phase), NOT at the start! hCG keeps corpus luteum alive.'
+      },
+
+      // =======================================================================
+      // 5. NERVOUS SYSTEM (TEST 1/2) — 11 EXAM Qs (21 Atomic Cards)
+      // =======================================================================
+      {
+        id: 97,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'What makes up the CNS vs. the PNS?',
+        back: 'CNS: brain and spinal cord  |  PNS: cranial and spinal nerves.',
+        tip: 'Sensory (afferent) = IN to CNS; Motor (efferent) = OUT to effectors.'
+      },
+      {
+        id: 98,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Compare Somatic vs. Autonomic nervous systems.',
+        back: 'Somatic: voluntary, skeletal muscle  |  Autonomic: involuntary, smooth/cardiac muscle & glands.',
+        tip: 'SATA Check: Somatic also carries sensory input from skin, muscles, joints, & special senses.'
+      },
+      {
+        id: 99,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'In what direction do dendrites and axons carry signals?',
+        back: 'Dendrites carry IN to cell body  |  Single Axon carries OUT away from cell body.',
+        tip: 'Memory Trick: "D in, A out." Most adult neurons cannot divide.'
+      },
+      {
+        id: 100,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'Which type of neuron makes up ~90% of all neurons?',
+        back: 'Interneurons (association neurons).',
+        tip: 'Located inside the CNS to interpret sensory information.'
+      },
+      {
+        id: 101,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Which glial cell makes myelin in the CNS vs. the PNS?',
+        back: 'CNS: Oligodendrocytes  |  PNS: Schwann cells.',
+        tip: 'SATA Check: Neurilemma is PNS only (aids axon regrowth); glia do NOT transmit impulses.'
+      },
+      {
+        id: 102,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Match Astrocytes, Ependymal cells, and Microglia to their jobs.',
+        back: 'Astrocytes: BBB & support  |  Ependymal: make/circulate CSF  |  Microglia: phagocytes.',
+        tip: 'CNS Glia: "Astronauts Often Eat Mice" (A, O, E, M).'
+      },
+      {
+        id: 103,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'Distinguish Nerve vs. Tract and Ganglion vs. Nucleus.',
+        back: 'Axons: Nerve (PNS) / Tract (CNS)  |  Cell bodies: Ganglion (PNS) / Nucleus (CNS).',
+        tip: 'Always check PNS vs. CNS first!'
+      },
+      {
+        id: 104,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'State neuron RMP, threshold, depolarization ion, and repolarization ion.',
+        back: 'RMP: −70 mV  |  Threshold: −55 mV  |  Depol: Na⁺ in  |  Repol: K⁺ out.',
+        tip: 'SATA Check: Action potential is all-or-none; Na⁺/K⁺ pump uses ATP to reset.'
+      },
+      {
+        id: 105,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'Compare EPSP vs. IPSP (and Glutamate vs. GABA).',
+        back: 'EPSP: depolarizes (Na⁺ in; Glutamate)  |  IPSP: hyperpolarizes (Cl⁻/K⁺; GABA).',
+        tip: 'Synapses are one-way because receptors sit ONLY on postsynaptic dendrites.'
+      },
+      {
+        id: 106,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Name the 3 meninges from outside to inside.',
+        back: 'Dura mater → Arachnoid mater → Pia mater.',
+        tip: 'CSF fills subarachnoid space; epidural space (fat/vessels) is spinal cord ONLY.'
+      },
+      {
+        id: 107,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'Where is CSF produced and where is it reabsorbed?',
+        back: 'Produced: choroid plexuses (ventricles)  |  Reabsorbed: arachnoid villi.',
+        tip: 'BBB = tight junctions + continuous basement membrane + astrocyte processes.'
+      },
+      {
+        id: 108,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Where does the spinal cord end, and what is DAVE for spinal roots?',
+        back: 'Ends at L1 (cauda equina below). DAVE: Dorsal = Afferent/sensory (DRG); Ventral = Efferent/motor.',
+        tip: 'SATA Trap: Gray matter (cell bodies) is INSIDE the cord, but OUTSIDE the cerebrum.'
+      },
+      {
+        id: 109,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Which sensory neuron decussates (crosses over to the opposite side)?',
+        back: 'The 2nd-order sensory neuron (in the spinal cord/brainstem).',
+        tip: '1st = DRG; 2nd = cord/brainstem (crosses); 3rd = thalamus → cortex.'
+      },
+      {
+        id: 110,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'How many pairs of spinal nerves are there, and are they sensory, motor, or mixed?',
+        back: '31 MIXED pairs (8C, 12T, 5L, 5S, 1Co).',
+        tip: 'Wrappings (in → out): Endoneurium → Perineurium → Epineurium.'
+      },
+      {
+        id: 111,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'Which gyrus is the primary motor area vs. primary sensory area?',
+        back: 'Motor: Pre-central gyrus (frontal)  |  Sensory: Post-central gyrus (parietal).',
+        tip: 'Separated by the central sulcus. Temporal = hearing/smell; Occipital = vision.'
+      },
+      {
+        id: 112,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'What happens if Broca’s area vs. Wernicke’s area is damaged?',
+        back: 'Broca’s: understands, can’t speak (expressive)  |  Wernicke’s: incoherent speech (receptive).',
+        tip: '"Broca = Broken speech; Wernicke = Wrong words."'
+      },
+      {
+        id: 113,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Match Thalamus, Hypothalamus, Medulla, and Cerebellum to their main jobs.',
+        back: 'Thalamus: relay  |  Hypothalamus: homeostasis  |  Medulla: HR/BP & breathing  |  Cerebellum: balance/coordination.',
+        tip: 'Midbrain substantia nigra = dopamine (Parkinson’s); RAS = arousal (NO smell!).'
+      },
+      {
+        id: 114,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: '[Independent Study] Which 3 cranial nerves are SENSORY only?',
+        back: 'I (Olfactory), II (Optic), VIII (Vestibulocochlear).',
+        tip: '★ High-priority Independent Study topic on your exam breakdown!'
+      },
+      {
+        id: 115,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: '[Independent Study] Which cranial nerves are MOTOR only vs. MIXED?',
+        back: 'Motor: III, IV, VI, XI, XII  |  Mixed: V, VII, IX, X (Vagus).',
+        tip: 'Mnemonic: "Oh Oh Oh To Touch And Feel Very Good Velvet AH."'
+      },
+      {
+        id: 116,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: false,
+        front: 'Compare Sympathetic vs. Parasympathetic (cord origin & neurotransmitter).',
+        back: 'Sympathetic: T1–L2, norepinephrine  |  Parasympathetic: brainstem + S2–S4, ACh.',
+        tip: 'Both use a 2-neuron path: preganglionic (CNS) → postganglionic (ganglion).'
+      },
+      {
+        id: 117,
+        system: 'Nervous',
+        weight: '11 Qs',
+        sata: true,
+        front: 'Which 4 structures receive SYMPATHETIC input ONLY?',
+        back: 'Sweat glands, arrector pili, adrenal medulla, many blood vessels.',
+        tip: 'SATA Favorite: These have NO parasympathetic supply!'
+      },
+
+      // =======================================================================
+      // 6. RESPIRATORY & ACID-BASE (TEST 1/2) — 9 EXAM Qs (19 Atomic Cards)
+      // =======================================================================
+      {
+        id: 118,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'Which structures make up the URT vs. LRT?',
+        back: 'URT: nose, pharynx, larynx  |  LRT: trachea, bronchi, bronchioles, alveoli.',
+        tip: 'Gas exchange happens ONLY in the lungs.'
+      },
+      {
+        id: 119,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'Which part of the pharynx carries air ONLY?',
+        back: 'Nasopharynx.',
+        tip: 'Oropharynx & laryngopharynx carry food and air (stratified squamous).'
+      },
+      {
+        id: 120,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'What is the carina, and what does irritating it trigger?',
+        back: 'Sensitive split at the end of the trachea; triggers the cough reflex.',
+        tip: 'Trachea = 12 cm, C-shaped cartilage rings, cilia push mucus UP.'
+      },
+      {
+        id: 121,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'Which generations form the conducting zone vs. respiratory zone?',
+        back: 'Conducting: 0–16 (ends at terminal bronchioles)  |  Respiratory: 17–23.',
+        tip: 'SATA Trap: Terminal bronchioles are still in the CONDUCTING zone!'
+      },
+      {
+        id: 122,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'Which alveolar cell makes surfactant, and what does surfactant do?',
+        back: 'Type II cuboidal cells; reduces surface tension to prevent alveolar collapse.',
+        tip: 'Type I = flat lining cell; respiratory membrane = 0.5 µm thick.'
+      },
+      {
+        id: 123,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'State Boyle’s Law.',
+        back: '↑ Volume → ↓ Pressure (air flows from high to low pressure).',
+        tip: 'Lungs have no muscle; they move only from pressure changes.'
+      },
+      {
+        id: 124,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'Is quiet inspiration active or passive? What about quiet expiration?',
+        back: 'Quiet inspiration: ACTIVE (diaphragm 75% + ext. intercostals)  |  Quiet expiration: PASSIVE (elastic recoil).',
+        tip: 'Forced expiration is active (abdominals + internal intercostals).'
+      },
+      {
+        id: 125,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'What are normal Tidal Volume (TV) and Residual Volume (RV)?',
+        back: 'TV: 500 mL  |  RV: 1,200 mL (M) / 1,100 mL (F).',
+        tip: 'RV prevents the lungs from collapsing completely.'
+      },
+      {
+        id: 126,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'Give the formulas for Vital Capacity (VC) and Total Lung Capacity (TLC).',
+        back: 'VC = TV + IRV + ERV  |  TLC = VC + RV.',
+        tip: 'SATA Trap: Vital capacity does NOT include residual volume!'
+      },
+      {
+        id: 127,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'Why is alveolar PO₂ (104) lower than atmospheric PO₂ (159)?',
+        back: 'Air is humidified (PH₂O = 47) and mixes with residual air.',
+        tip: 'At lungs: O₂ 40 → 104 (in); CO₂ 45 → 40 (out).'
+      },
+      {
+        id: 128,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'How is most O₂ vs. most CO₂ transported in blood?',
+        back: 'O₂: 98.5% on hemoglobin  |  CO₂: 70% as bicarbonate ion.',
+        tip: 'Carbonic anhydrase in RBCs converts CO₂ + H₂O → H⁺ + HCO₃⁻.'
+      },
+      {
+        id: 129,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'Which 3 changes around active muscles increase O₂ release from hemoglobin?',
+        back: '↑ PCO₂, ↓ pH (more acidic), and ↑ temperature.',
+        tip: 'Delivers extra O₂ right where working muscles need it.'
+      },
+      {
+        id: 130,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'What do the medulla vs. pons do in breathing control?',
+        back: 'Medulla: sets basic rhythm & holds central chemoreceptors (↑ PCO₂ / ↓ pH)  |  Pons: modifies rhythm.',
+        tip: 'Peripheral chemoreceptors (carotid/aorta) also respond to extreme ↓ PO₂.'
+      },
+      {
+        id: 131,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'State the normal ranges for blood pH, pCO₂, and HCO₃⁻.',
+        back: 'pH: 7.35–7.45  |  pCO₂: 35–45 mmHg  |  HCO₃⁻: 22–26 mEq/L.',
+        tip: 'Acidosis (<7.35) depresses CNS; Alkalosis (>7.45) over-excites CNS.'
+      },
+      {
+        id: 132,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'Which buffer is most important, and what is the speed order of the 3 regulators?',
+        back: 'Carbonic acid–bicarbonate. Speed: Buffers (immediate) → Lungs (sec–min) → Kidneys (min–hrs).',
+        tip: 'Other two buffers: Protein (blood) & Phosphate (inside cells).'
+      },
+      {
+        id: 133,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'How do hyperventilation and hypoventilation shift blood pH?',
+        back: 'Hyperventilation (↓ CO₂) → ↑ pH  |  Hypoventilation (↑ CO₂) → ↓ pH.',
+        tip: 'CO₂ + H₂O ↔ H₂CO₃ ↔ H⁺ + HCO₃⁻.'
+      },
+      {
+        id: 134,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: false,
+        front: 'Which acid-base imbalance is caused by vomiting vs. diarrhea?',
+        back: 'Vomiting → Metabolic ALKALOSIS (lose acid)  |  Diarrhea → Metabolic ACIDOSIS (lose HCO₃⁻).',
+        tip: 'Classic exam trap—never swap vomiting and diarrhea!'
+      },
+      {
+        id: 135,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'In ABG interpretation, how do you identify the CAUSE vs. COMPENSATION?',
+        back: 'Value agreeing with pH = CAUSE (pCO₂ = resp; HCO₃⁻ = met). Abnormal opposite value = COMPENSATION.',
+        tip: 'Normal other value = non-compensating.'
+      },
+      {
+        id: 136,
+        system: 'Resp/AB',
+        weight: '9 Qs',
+        sata: true,
+        front: 'ABG Drill: Name the condition for pH 7.30, pCO₂ 30, HCO₃⁻ 16.',
+        back: 'Compensating metabolic acidosis.',
+        tip: 'pH↓ & HCO₃⁻↓ agree (metabolic acidosis); pCO₂↓ is opposite (respiratory compensation).'
+      },
+
+      // =======================================================================
+      // 7. LYMPHATIC SYSTEM — 7 EXAM Qs (10 Atomic Cards)
+      // =======================================================================
+      {
+        id: 137,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: false,
+        front: 'What are the 3 main functions of the lymphatic system?',
+        back: 'Drain excess fluid (~3 L/day) & proteins, transport dietary lipids (A, D, E, K), immune responses.',
+        tip: 'Memory Trick: "DIL" — Drain, Ingest fat, Lymphocytes defend.'
+      },
+      {
+        id: 138,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: false,
+        front: 'How does lymph differ from blood?',
+        back: 'Lymph has NO RBCs or platelets.',
+        tip: 'Otherwise similar to interstitial fluid and plasma.'
+      },
+      {
+        id: 139,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: false,
+        front: 'What do intestinal lacteals absorb, and what is the resulting lymph called?',
+        back: 'Dietary lipids → creamy-white CHYLE.',
+        tip: '"Lacteal = Lipids → Chyle."'
+      },
+      {
+        id: 140,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Which 3 avascular tissues LACK lymphatic capillaries?',
+        back: 'Cartilage, epidermis, and cornea.',
+        tip: 'SATA Favorite! Anchoring filaments prevent collapse; mini-valves stop leaks.'
+      },
+      {
+        id: 141,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: false,
+        front: 'Which duct drains most of the body into the left subclavian vein?',
+        back: 'The thoracic duct (begins at the cisterna chyli).',
+        tip: 'Right lymphatic duct drains R head/chest/arm → R subclavian (may be absent).'
+      },
+      {
+        id: 142,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Which 3 mechanisms push lymph along vessels (no heart pump)?',
+        back: 'One-way valves, respiratory pump, and skeletal muscle pump.',
+        tip: 'SATA Trap: Arterial pulse is NOT one of the three!'
+      },
+      {
+        id: 143,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: false,
+        front: 'Which primary lymphoid organ matures B cells vs. T cells?',
+        back: 'Red bone marrow → B cells  |  Thymus → T cells.',
+        tip: 'Thymus shrinks from ~20 g (infant) to ~3 g functional tissue (adult).'
+      },
+      {
+        id: 144,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Why does a lymph node have fewer efferent than afferent vessels?',
+        back: 'Slows lymph flow, giving immune cells time to catch pathogens.',
+        tip: '"A in, E out" (at hilum). Lymphatic system is #1 route for cancer metastasis.'
+      },
+      {
+        id: 145,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: false,
+        front: 'Where are Peyer’s patches located, and what do they do?',
+        back: 'Wall of the small intestine (ileum); screen and destroy pathogens.',
+        tip: 'Tonsils (pharyngeal/adenoid, palatine, lingual) have crypts that trap germs.'
+      },
+      {
+        id: 146,
+        system: 'Lymphatic',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Where is the spleen located, and what do white pulp vs. red pulp do?',
+        back: 'LUQ (stores ~1/3 of platelets). White pulp = immune  |  Red pulp = removes old RBCs/platelets.',
+        tip: 'SATA Trap: Spleen is in the LEFT upper quadrant, NOT the right!'
+      },
+
+      // =======================================================================
+      // 8. URINARY SYSTEM — 7 EXAM Qs (10 Atomic Cards)
+      // =======================================================================
+      {
+        id: 147,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: true,
+        front: 'What are the 4 main functions of the kidneys?',
+        back: 'Water/BP (renin), electrolytes & pH, erythropoietin (RBCs), waste removal.',
+        tip: 'Wastes: Urea/ammonia (amino acids), Uric acid (nucleic acids), Creatinine (muscle).'
+      },
+      {
+        id: 148,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: false,
+        front: 'Where are the kidneys located, and what are their 3 protective layers?',
+        back: 'T12–L3, retroperitoneal. Renal fascia (anchor), Adipose capsule (cushion), Renal capsule (blocks infection).',
+        tip: '~90% of renal blood flow goes to the renal CORTEX.'
+      },
+      {
+        id: 149,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Trace urine drainage from the collecting duct to the ureter.',
+        back: 'Collecting duct → Minor calyx → Major calyx → Renal pelvis → Ureter.',
+        tip: 'SATA Trap: Renal capsule is NOT part of the drainage route!'
+      },
+      {
+        id: 150,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Name the 3 layers of the glomerular filtration membrane.',
+        back: '1. Capillary endothelium (pores)  2. Basement membrane  3. Podocyte filtration slits.',
+        tip: 'SATA Trap: Macula densa senses ion flow—it is NOT part of the membrane! JG cells make renin.'
+      },
+      {
+        id: 151,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: false,
+        front: 'What is normal daily GFR, and what happens if GFR is too high?',
+        back: '150–180 L/day (105 F / 125 M mL/min). Too high = useful substances lost in urine.',
+        tip: 'Filtration is passive & nonselective (no proteins/blood cells); filtration fraction = 16–20%.'
+      },
+      {
+        id: 152,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: false,
+        front: 'How do Extreme SNS, Angiotensin II, and ANP change GFR?',
+        back: 'Extreme SNS & Angiotensin II: ↓ GFR  |  ANP: ↑ GFR.',
+        tip: 'ANP dilates afferent & constricts efferent arteriole.'
+      },
+      {
+        id: 153,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: false,
+        front: 'How much water and glucose/amino acids are reabsorbed in the PCT?',
+        back: '~65% of water and 100% of glucose & amino acids.',
+        tip: 'Transcellular = through cells (active Na⁺/K⁺ pump); Paracellular = between cells.'
+      },
+      {
+        id: 154,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: true,
+        front: 'What is daily urine volume without ADH vs. with ADH?',
+        back: 'Without ADH: ~20 L/day (dilute)  |  With ADH: 1–2 L/day (concentrated).',
+        tip: 'SATA Trap: High ADH = SMALL concentrated volume! Aldosterone = Na⁺; PTH = Ca²⁺.'
+      },
+      {
+        id: 155,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: false,
+        front: 'What is normal bladder capacity, and what is unique about the trigone?',
+        back: '700–800 mL; the trigone is the ONLY part of the bladder that does not stretch.',
+        tip: 'Ureters = 25–30 cm, peristalsis 1–5 waves/min.'
+      },
+      {
+        id: 156,
+        system: 'Urinary',
+        weight: '7 Qs',
+        sata: true,
+        front: 'Compare female vs. male urethral length, and when does the urge to void start?',
+        back: 'Female 3–4 cm (higher UTI risk) vs. Male ~20 cm  |  Urge starts at ~200 mL.',
+        tip: 'SATA Check: Irresistible at 500–600 mL; ~10 mL remains; BOTH sphincters must open.'
+      },
+
+      // =======================================================================
+      // 9. SKELETAL & MUSCLE SYSTEMS (TEST 1/2) — 6 EXAM Qs (10 Atomic Cards)
+      // =======================================================================
+      {
+        id: 157,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: false,
+        front: 'Where are yellow marrow vs. red marrow found in a long bone?',
+        back: 'Medullary cavity (diaphysis): yellow (fat)  |  Epiphyses (spongy): red (blood cells).',
+        tip: 'Articular cartilage covers the epiphyses. Femur = ONLY bone with trochanters.'
+      },
+      {
+        id: 158,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: false,
+        front: 'What builds bone vs. resorbs bone, and what forms osteoclasts?',
+        back: 'Osteoblast = builds  |  Osteoclast = chews/resorbs (formed from fused MONOCYTES).',
+        tip: 'Osteoprogenitor = only dividing cell; Osteocyte = mature cell in lacunae.'
+      },
+      {
+        id: 159,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: false,
+        front: 'What is the main structural unit of compact bone vs. spongy bone?',
+        back: 'Compact: osteons (+ central canals)  |  Spongy: trabeculae (no osteons).',
+        tip: 'Adults have 206 bones (infant bones fuse as we grow).'
+      },
+      {
+        id: 160,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: false,
+        front: 'Which type of ossification forms long bones vs. flat skull bones?',
+        back: 'Long bones: Endochondral (cartilage model first)  |  Flat skull bones: Intramembranous.',
+        tip: 'Classic Socrative True/False trap!'
+      },
+      {
+        id: 161,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: false,
+        front: 'What is the only bone not connected to another bone, and what are the smallest bones?',
+        back: 'Hyoid bone  |  Smallest: auditory ossicles (malleus, incus, stapes).',
+        tip: 'Secondary spinal curves = cervical & lumbar. Squamous suture = parietal + temporal.'
+      },
+      {
+        id: 162,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: true,
+        front: 'How does the female pubic arch differ from male, and what are the 3 joint types?',
+        back: 'Female pubic arch >90°. Fibrous (immovable), Cartilaginous (slight, IV discs), Synovial (freely movable).',
+        tip: 'SATA Trap: Intervertebral discs are CARTILAGINOUS joints, NOT synovial!'
+      },
+      {
+        id: 163,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: false,
+        front: 'Name the 3 skeletal muscle connective-tissue wrappings (inside to outside).',
+        back: 'Endomysium (fiber) → Perimysium (fascicle) → Epimysium (whole muscle).',
+        tip: 'Smooth muscle is the ONLY non-striated muscle type.'
+      },
+      {
+        id: 164,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: true,
+        front: 'What neurotransmitter is released at the NMJ, and which ion enters the fiber?',
+        back: 'Acetylcholine (ACh) → Na⁺ enters sarcolemma → muscle AP down T tubules.',
+        tip: 'Motor unit = 1 motor neuron + all fibers it stimulates (~150 avg).'
+      },
+      {
+        id: 165,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: true,
+        front: 'What does Ca²⁺ bind in skeletal muscle, and what detaches myosin from actin?',
+        back: 'Ca²⁺ (from SR) binds troponin (moves tropomyosin)  |  New ATP detaches myosin.',
+        tip: 'SATA Check: Sarcomere shortens (actin/myosin do NOT). Ca²⁺ returns to SR via active transport.'
+      },
+      {
+        id: 166,
+        system: 'Skel/Muscle',
+        weight: '6 Qs',
+        sata: true,
+        front: 'Compare isotonic vs. isometric contraction, and name the main cause of muscle fatigue.',
+        back: 'Isotonic: length changes (concentric/eccentric)  |  Isometric: same length. Fatigue: oxygen debt.',
+        tip: 'Only ~5 sec ATP stored; aerobic respiration makes 90% of ATP.'
+      },
+
+      // =======================================================================
+      // 10. INTRODUCTION TO A&P (TEST 1/2) — 5 EXAM Qs (7 Atomic Cards)
+      // =======================================================================
+      {
+        id: 167,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'What is the largest organ overall vs. largest internal organ?',
+        back: 'Overall: Skin  |  Internal: Liver.',
+        tip: 'Largest diameter cell = Ovum; Longest cell = Sciatic nerve.'
+      },
+      {
+        id: 168,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'Which quadrant holds the Liver/Gallbladder, Spleen/Stomach, and Appendix?',
+        back: 'RUQ: Liver & Gallbladder  |  LUQ: Spleen & Stomach  |  RLQ: Appendix.',
+        tip: 'Classic clinical localization question!'
+      },
+      {
+        id: 169,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'What structure separates the thoracic cavity from the abdominopelvic cavity?',
+        back: 'The diaphragm.',
+        tip: 'Dorsal cavity = cranial + spinal; Ventral = thoracic + abdominopelvic.'
+      },
+      {
+        id: 170,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'Which directional terms are used for limbs (e.g., wrist relative to elbow)?',
+        back: 'Proximal (closer) & Distal (farther) — the wrist is DISTAL to the elbow.',
+        tip: 'Anatomical position: erect, palms facing FORWARD.'
+      },
+      {
+        id: 171,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'How do Sagittal, Frontal (Coronal), and Transverse planes divide the body?',
+        back: 'Sagittal: Left/Right  |  Frontal: Anterior/Posterior  |  Transverse: Superior/Inferior.',
+        tip: 'Mid-sagittal = equal left and right halves.'
+      },
+      {
+        id: 172,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'Define these "Blue" Trunk/Head regions: Cervical, Buccal, Axillary, Inguinal, Lumbar.',
+        back: 'Cervical: neck  |  Buccal: cheek  |  Axillary: armpit  |  Inguinal: groin  |  Lumbar: lower back.',
+        tip: 'Cephalic = head; Mental = chin; Occipital = back of head.'
+      },
+      {
+        id: 173,
+        system: 'Intro',
+        weight: '5 Qs',
+        sata: false,
+        front: 'Define these "Blue" Limb regions: Antecubital, Popliteal, Crural, Sural.',
+        back: 'Antecubital: front of elbow  |  Popliteal: back of knee  |  Crural: shin  |  Sural: calf.',
+        tip: 'Bonus: 60-40-20 rule (40% ICF K⁺, 20% ECF Na⁺); hypertonic shrinks cells.'
+      },
+
+      // =======================================================================
+      // 11. TISSUES & SKIN (TEST 1/2) — 4 EXAM Qs (6 Atomic Cards)
+      // =======================================================================
+      {
+        id: 174,
+        system: 'Tissues/Skin',
+        weight: '4 Qs',
+        sata: false,
+        front: 'Name the 4 primary tissue types.',
+        back: 'Epithelial, Connective, Muscle, Nervous.',
+        tip: 'Exam Trap: Bone is a subtype of CONNECTIVE tissue, not a primary tissue!'
+      },
+      {
+        id: 175,
+        system: 'Tissues/Skin',
+        weight: '4 Qs',
+        sata: false,
+        front: 'Why does cartilage heal so slowly?',
+        back: 'It is avascular (lacks blood vessels) and aneural.',
+        tip: 'Epithelial tissue is also avascular, but has a high mitotic rate.'
+      },
+      {
+        id: 176,
+        system: 'Tissues/Skin',
+        weight: '4 Qs',
+        sata: false,
+        front: 'Which body membrane is made of CONNECTIVE TISSUE ONLY (no epithelium)?',
+        back: 'Synovial membrane (lines movable joints).',
+        tip: 'Mucous = open cavities; Serous = closed cavities; Cutaneous = dry skin.'
+      },
+      {
+        id: 177,
+        system: 'Tissues/Skin',
+        weight: '4 Qs',
+        sata: false,
+        front: 'Which epidermal layer is found ONLY in thick skin (palms and soles)?',
+        back: 'Stratum lucidum.',
+        tip: 'Epidermis = avascular keratinized stratified squamous; Stratum basale = mitosis + melanocytes.'
+      },
+      {
+        id: 178,
+        system: 'Tissues/Skin',
+        weight: '4 Qs',
+        sata: false,
+        front: 'Is the hypodermis (subcutaneous fat) technically part of the skin?',
+        back: 'NO — it lies beneath the dermis for insulation and shock absorption.',
+        tip: 'Dermis layers: Papillary (fingerprints) & Reticular (tough collagen/elastic).'
+      },
+      {
+        id: 179,
+        system: 'Tissues/Skin',
+        weight: '4 Qs',
+        sata: false,
+        front: 'What is the role of Melanin, and what causes Jaundice?',
+        back: 'Melanin absorbs UV light to protect DNA  |  Jaundice = yellowing from bile pigment buildup.',
+        tip: 'Sebaceous = oil (sebum); Sudoriferous = sweat (cooling).'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. SPACED REPETITION ENGINE (Anki SM-2 + Learning Steps)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'anat1009_final_anki_state_v2';
+    const THEME_KEY = 'anat1009_final_anki_theme_v1';
+    const MIN_MS = 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    let progressMap = {};   // { [cardId]: { state, due, intervalDays, ease, step, reps, lapses } }
+    let reviewedCount = 0;  // Total reviews completed
+    let activeFilter = 'all';
+    let currentCardId = null;
+    let isFlipped = false;
+    let undoStack = [];     // Undo history (Z)
+    let toastTimer = null;
+
+    // Color themes per body system
+    const SYSTEM_STYLES = {
+      'Cardio':       'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300',
+      'Endocrine':    'bg-purple-50 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300',
+      'Digestive':    'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300',
+      'Reproduction': 'bg-pink-50 text-pink-700 dark:bg-pink-950/70 dark:text-pink-300',
+      'Nervous':      'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300',
+      'Resp/AB':      'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300',
+      'Lymphatic':    'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300',
+      'Urinary':      'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300',
+      'Skel/Muscle':  'bg-orange-50 text-orange-700 dark:bg-orange-950/70 dark:text-orange-300',
+      'Intro':        'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+      'Tissues/Skin': 'bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300',
+    };
+
+    const FILTER_LABELS = {
+      'all':          `All (${BASE_CARDS.length})`,
+      'sata':         `SATA Prep (${BASE_CARDS.filter(c => c.sata).length})`,
+      'Cardio':       'Cardio (21 Qs)',
+      'Endocrine':    'Endocrine (14 Qs)',
+      'Digestive':    'Digestive (13 Qs)',
+      'Reproduction': 'Repro (13 Qs)',
+      'Nervous':      'Nervous (11 Qs)',
+      'Resp/AB':      'Resp/AB (9 Qs)',
+      'Lymphatic':    'Lymph (7 Qs)',
+      'Urinary':      'Urinary (7 Qs)',
+      'Skel/Muscle':  'Skel/Musc (6 Qs)',
+      'Intro':        'Intro (5 Qs)',
+      'Tissues/Skin': 'Tissues/Skin (4 Qs)'
+    };
+
+    function createDefaultCardState() {
+      return {
+        state: 'new',       // 'new' | 'learning' | 'review' | 'relearning'
+        due: 0,             // timestamp (ms)
+        intervalDays: 0,    // days for review cards
+        ease: 2.5,          // SM-2 ease factor
+        step: 0,            // learning step index
+        reps: 0,
+        lapses: 0
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          progressMap = parsed.progressMap || {};
+          reviewedCount = parsed.reviewedCount || 0;
+        }
+      } catch (e) {
+        progressMap = {};
+        reviewedCount = 0;
+      }
+
+      BASE_CARDS.forEach(c => {
+        if (!progressMap[c.id]) {
+          progressMap[c.id] = createDefaultCardState();
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progressMap,
+          reviewedCount
+        }));
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    /**
+     * Computes next Anki schedule preview & resulting card state.
+     * Learning Steps: Again = 1m, Hard = 5m, Good = 10m -> 1d (graduates), Easy = 4d
+     */
+    function computeNextSchedule(cardState, rating) {
+      const now = Date.now();
+      const next = { ...cardState };
+      let label = '';
+
+      if (cardState.state === 'new' || cardState.state === 'learning' || cardState.state === 'relearning') {
+        if (rating === 'again') {
+          next.state = cardState.state === 'new' ? 'learning' : cardState.state;
+          next.step = 0;
+          next.due = now + 1 * MIN_MS;
+          next.lapses += (cardState.state === 'relearning' ? 1 : 0);
+          label = '1m';
+        } else if (rating === 'hard') {
+          next.state = cardState.state === 'new' ? 'learning' : cardState.state;
+          next.due = now + 5 * MIN_MS;
+          label = '5m';
+        } else if (rating === 'good') {
+          if (cardState.step === 0) {
+            next.state = cardState.state === 'relearning' ? 'relearning' : 'learning';
+            next.step = 1;
+            next.due = now + 10 * MIN_MS;
+            label = '10m';
+          } else {
+            next.state = 'review';
+            next.step = 0;
+            next.intervalDays = Math.max(1, cardState.intervalDays || 1);
+            next.due = now + next.intervalDays * DAY_MS;
+            next.reps += 1;
+            label = formatDays(next.intervalDays);
+          }
+        } else if (rating === 'easy') {
+          next.state = 'review';
+          next.step = 0;
+          next.intervalDays = 4;
+          next.ease = Math.min(3.0, next.ease + 0.15);
+          next.due = now + 4 * DAY_MS;
+          next.reps += 1;
+          label = '4d';
+        }
+      } else {
+        // Graduated 'review' card (SM-2)
+        const prevInterval = Math.max(1, cardState.intervalDays || 1);
+
+        if (rating === 'again') {
+          next.state = 'relearning';
+          next.step = 0;
+          next.lapses += 1;
+          next.ease = Math.max(1.3, next.ease - 0.2);
+          next.intervalDays = Math.max(1, Math.round(prevInterval * 0.5));
+          next.due = now + 1 * MIN_MS;
+          label = '1m';
+        } else if (rating === 'hard') {
+          next.intervalDays = Math.max(1, Math.round(prevInterval * 1.2));
+          next.ease = Math.max(1.3, next.ease - 0.15);
+          next.due = now + next.intervalDays * DAY_MS;
+          next.reps += 1;
+          label = formatDays(next.intervalDays);
+        } else if (rating === 'good') {
+          next.intervalDays = Math.max(prevInterval + 1, Math.round(prevInterval * next.ease));
+          next.due = now + next.intervalDays * DAY_MS;
+          next.reps += 1;
+          label = formatDays(next.intervalDays);
+        } else if (rating === 'easy') {
+          next.intervalDays = Math.max(prevInterval + 2, Math.round(prevInterval * next.ease * 1.3));
+          next.ease = Math.min(3.2, next.ease + 0.15);
+          next.due = now + next.intervalDays * DAY_MS;
+          next.reps += 1;
+          label = formatDays(next.intervalDays);
+        }
+      }
+
+      return { next, label };
+    }
+
+    function formatDays(days) {
+      if (days < 30) return `${days}d`;
+      const months = (days / 30).toFixed(1).replace(/\.0$/, '');
+      return `${months}mo`;
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      if (mins >= 60) {
+        const hrs = Math.floor(mins / 60);
+        return `${hrs}h ${mins % 60}m`;
+      }
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    /**
+     * =========================================================================
+     * 3. QUEUE SELECTION & RENDERING
+     * =========================================================================
+     */
+    function getFilteredCards() {
+      if (activeFilter === 'all') return BASE_CARDS;
+      if (activeFilter === 'sata') return BASE_CARDS.filter(c => c.sata);
+      return BASE_CARDS.filter(c => c.system === activeFilter);
+    }
+
+    function getQueueBuckets() {
+      const now = Date.now();
+      const cards = getFilteredCards();
+
+      const dueLearning = [];
+      const waitingLearning = [];
+      const dueReview = [];
+      const newCards = [];
+      let masteredCount = 0;
+
+      cards.forEach(card => {
+        const st = progressMap[card.id] || (progressMap[card.id] = createDefaultCardState());
+        if (st.state === 'review') {
+          masteredCount++;
+          if (st.due <= now) {
+            dueReview.push(card);
+          }
+        } else if (st.state === 'learning' || st.state === 'relearning') {
+          if (st.due <= now) {
+            dueLearning.push(card);
+          } else {
+            waitingLearning.push(card);
+          }
+        } else {
+          newCards.push(card);
+        }
+      });
+
+      dueLearning.sort((a, b) => progressMap[a.id].due - progressMap[b.id].due);
+      waitingLearning.sort((a, b) => progressMap[a.id].due - progressMap[b.id].due);
+      dueReview.sort((a, b) => progressMap[a.id].due - progressMap[b.id].due);
+
+      return { dueLearning, waitingLearning, dueReview, newCards, masteredCount, total: cards.length };
+    }
+
+    function pickNextCard() {
+      const { dueLearning, dueReview, newCards } = getQueueBuckets();
+      // Anki Priority: 1. Due Learning/Relearning -> 2. Due Review -> 3. New
+      if (dueLearning.length > 0) return dueLearning[0];
+      if (dueReview.length > 0) return dueReview[0];
+      if (newCards.length > 0) return newCards[0];
+      return null;
+    }
+
+    function updateCountersAndProgress() {
+      const { dueLearning, waitingLearning, dueReview, newCards, masteredCount, total } = getQueueBuckets();
+
+      document.getElementById('count-new').textContent = newCards.length;
+      document.getElementById('count-learning').textContent = dueLearning.length + waitingLearning.length;
+      document.getElementById('count-review').textContent = dueReview.length;
+
+      document.getElementById('stat-reviewed').textContent = reviewedCount;
+      document.getElementById('stat-mastered').textContent = `${masteredCount}/${total}`;
+
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+      document.getElementById('mastery-bar').style.width = `${pct}%`;
+
+      document.getElementById('btn-undo').disabled = undoStack.length === 0;
+    }
+
+    function renderFilterPills() {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const key = btn.dataset.filter;
+        btn.textContent = FILTER_LABELS[key];
+        if (key === activeFilter) {
+          btn.className = 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition';
+        } else {
+          btn.className = 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/85 dark:bg-slate-900/85 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        }
+      });
+    }
+
+    function renderStage(animate = true) {
+      updateCountersAndProgress();
+
+      const nextCard = pickNextCard();
+      const studyStage = document.getElementById('study-stage');
+      const emptyStage = document.getElementById('empty-stage');
+
+      if (!nextCard) {
+        currentCardId = null;
+        studyStage.classList.add('hidden');
+        emptyStage.classList.remove('hidden');
+        renderEmptyState();
+        return;
+      }
+
+      currentCardId = nextCard.id;
+      isFlipped = false;
+
+      studyStage.classList.remove('hidden');
+      emptyStage.classList.add('hidden');
+
+      const cardInner = document.getElementById('flashcard-inner');
+      cardInner.classList.remove('is-flipped');
+
+      if (animate) {
+        const wrapper = document.getElementById('flashcard-wrapper');
+        wrapper.classList.remove('animate-card-pop');
+        void wrapper.offsetWidth;
+        wrapper.classList.add('animate-card-pop');
+      }
+
+      const st = progressMap[nextCard.id];
+      const badgeClass = SYSTEM_STYLES[nextCard.system] || SYSTEM_STYLES['Cardio'];
+      const badgeLabel = `${nextCard.system} • ${nextCard.weight} on Final`;
+
+      const badgeFront = document.getElementById('card-badge-front');
+      const badgeBack = document.getElementById('card-badge-back');
+      badgeFront.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}`;
+      badgeBack.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}`;
+      badgeFront.textContent = badgeLabel;
+      badgeBack.textContent = badgeLabel;
+
+      // Toggle SATA Target pill
+      document.getElementById('card-sata-front').classList.toggle('hidden', !nextCard.sata);
+      document.getElementById('card-sata-back').classList.toggle('hidden', !nextCard.sata);
+
+      const stateBadge = document.getElementById('card-state-front');
+      if (st.state === 'new') {
+        stateBadge.textContent = 'New';
+        stateBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400';
+      } else if (st.state === 'learning' || st.state === 'relearning') {
+        stateBadge.textContent = st.state === 'relearning' ? 'Relearning' : 'Learning';
+        stateBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400';
+      } else {
+        stateBadge.textContent = 'Review';
+        stateBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400';
+      }
+
+      document.getElementById('card-front-text').textContent = nextCard.front;
+      document.getElementById('card-question-recap').textContent = nextCard.front;
+      document.getElementById('card-back-text').textContent = nextCard.back;
+
+      const tipWrap = document.getElementById('card-tip-wrap');
+      const tipEl = document.getElementById('card-tip-text');
+      if (nextCard.tip) {
+        tipEl.textContent = nextCard.tip;
+        tipWrap.classList.remove('hidden');
+      } else {
+        tipWrap.classList.add('hidden');
+      }
+
+      // Dynamic Anki interval previews
+      document.getElementById('int-again').textContent = computeNextSchedule(st, 'again').label;
+      document.getElementById('int-hard').textContent = computeNextSchedule(st, 'hard').label;
+      document.getElementById('int-good').textContent = computeNextSchedule(st, 'good').label;
+      document.getElementById('int-easy').textContent = computeNextSchedule(st, 'easy').label;
+
+      document.getElementById('show-answer-wrap').classList.remove('hidden');
+      document.getElementById('rating-buttons-wrap').classList.add('hidden');
+    }
+
+    function renderEmptyState() {
+      const { waitingLearning } = getQueueBuckets();
+      const countdownBox = document.getElementById('countdown-box');
+      const countdownText = document.getElementById('countdown-text');
+      const btnPull = document.getElementById('btn-pull-next');
+      const title = document.getElementById('empty-title');
+      const subtitle = document.getElementById('empty-subtitle');
+
+      if (waitingLearning.length > 0) {
+        const nextDueMs = progressMap[waitingLearning[0].id].due - Date.now();
+        title.textContent = 'Learning cards coming back soon';
+        subtitle.textContent = `You have ${waitingLearning.length} card${waitingLearning.length > 1 ? 's' : ''} in short-term repetition. Wait for the timer or pull the next card early.`;
+        countdownBox.classList.remove('hidden');
+        countdownText.textContent = `Next card returns in ${formatCountdown(nextDueMs)}`;
+        btnPull.classList.remove('hidden');
+      } else {
+        title.textContent = 'Deck Complete!';
+        subtitle.textContent = 'Awesome job! Every card in this section has been scheduled for future review.';
+        countdownBox.classList.add('hidden');
+        btnPull.classList.add('hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. USER INTERACTIONS
+     * =========================================================================
+     */
+    function flipCard() {
+      if (currentCardId === null) return;
+      isFlipped = !isFlipped;
+      const cardInner = document.getElementById('flashcard-inner');
+      cardInner.classList.toggle('is-flipped', isFlipped);
+
+      if (isFlipped) {
+        document.getElementById('show-answer-wrap').classList.add('hidden');
+        document.getElementById('rating-buttons-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('show-answer-wrap').classList.remove('hidden');
+        document.getElementById('rating-buttons-wrap').classList.add('hidden');
+      }
+    }
+
+    function rateCard(rating) {
+      if (currentCardId === null || !isFlipped) return;
+
+      const prevState = { ...progressMap[currentCardId] };
+      undoStack.push({
+        cardId: currentCardId,
+        prevState,
+        prevReviewedCount: reviewedCount
+      });
+      if (undoStack.length > 40) undoStack.shift();
+
+      const { next, label } = computeNextSchedule(prevState, rating);
+      progressMap[currentCardId] = next;
+      reviewedCount += 1;
+
+      saveState();
+
+      const feedbackMap = {
+        again: `Scheduled again in ${label}`,
+        hard: `Marked Hard — returns in ${label}`,
+        good: `Marked Good — returns in ${label}`,
+        easy: `Marked Easy — returns in ${label}`
+      };
+      showToast(feedbackMap[rating]);
+      renderStage(true);
+    }
+
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      const last = undoStack.pop();
+      progressMap[last.cardId] = last.prevState;
+      reviewedCount = last.prevReviewedCount;
+      saveState();
+      showToast('Undid last rating');
+      renderStage(true);
+    }
+
+    function setFilter(key) {
+      activeFilter = key;
+      renderFilterPills();
+      renderStage(true);
+    }
+
+    function studyNextEarly() {
+      const { waitingLearning } = getQueueBuckets();
+      if (waitingLearning.length === 0) return;
+      const nextCard = waitingLearning[0];
+      progressMap[nextCard.id].due = Date.now();
+      saveState();
+      renderStage(true);
+    }
+
+    function cramAllFiltered() {
+      const cards = getFilteredCards();
+      const now = Date.now();
+      cards.forEach(c => {
+        progressMap[c.id].due = now;
+        if (progressMap[c.id].state === 'review') {
+          progressMap[c.id].state = 'learning';
+          progressMap[c.id].step = 0;
+        }
+      });
+      saveState();
+      showToast(`Loaded ${cards.length} cards for cramming`);
+      renderStage(true);
+    }
+
+    /**
+     * =========================================================================
+     * 5. LIVE SPACED-REPETITION TICKER
+     * =========================================================================
+     */
+    setInterval(() => {
+      updateCountersAndProgress();
+
+      if (currentCardId === null) {
+        const nextCard = pickNextCard();
+        if (nextCard) {
+          showToast('A learning card is ready for review!');
+          renderStage(true);
+        } else {
+          renderEmptyState();
+        }
+      }
+    }, 1000);
+
+    /**
+     * =========================================================================
+     * 6. MODALS, TOAST, THEME & KEYBOARD SHORTCUTS
+     * =========================================================================
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2100);
+    }
+
+    function openBrowseModal() {
+      const modal = document.getElementById('browse-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderBrowseList();
+    }
+
+    function closeBrowseModal() {
+      const modal = document.getElementById('browse-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderBrowseList() {
+      const query = document.getElementById('browse-search').value.trim().toLowerCase();
+      const list = document.getElementById('browse-list');
+      const now = Date.now();
+
+      const matches = BASE_CARDS.filter(c =>
+        c.front.toLowerCase().includes(query) ||
+        c.back.toLowerCase().includes(query) ||
+        (c.tip && c.tip.toLowerCase().includes(query)) ||
+        c.system.toLowerCase().includes(query)
+      );
+
+      if (matches.length === 0) {
+        list.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">No matching flashcards found.</p>`;
+        return;
+      }
+
+      list.innerHTML = matches.map(c => {
+        const st = progressMap[c.id];
+        let statusPill = '';
+        if (st.state === 'new') {
+          statusPill = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">New</span>`;
+        } else if (st.state === 'learning' || st.state === 'relearning') {
+          const waitText = st.due <= now ? 'Due now' : `In ${formatCountdown(st.due - now)}`;
+          statusPill = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">Learning • ${waitText}</span>`;
+        } else {
+          const daysLeft = Math.max(0, Math.ceil((st.due - now) / DAY_MS));
+          const dueText = daysLeft === 0 ? 'Due today' : `In ${formatDays(daysLeft)}`;
+          statusPill = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">Mastered • ${dueText}</span>`;
+        }
+
+        const sataTag = c.sata
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 text-[10px] font-bold">SATA</span>`
+          : '';
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 flex items-center gap-1.5">#${c.id} • ${c.system} (${c.weight}) ${sataTag}</span>
+              ${statusPill}
+            </div>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white mb-1">${c.front}</p>
+            <p class="text-xs sm:text-sm text-indigo-700 dark:text-indigo-300 font-medium">${c.back}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      BASE_CARDS.forEach(c => {
+        progressMap[c.id] = createDefaultCardState();
+      });
+      reviewedCount = 0;
+      undoStack = [];
+      saveState();
+      closeResetModal();
+      showToast('Deck progress reset');
+      renderStage(true);
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // Keyboard shortcuts: Space/Enter to flip, 1-4 to rate, Z to undo, Esc to close modals
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const browseOpen = !document.getElementById('browse-modal').classList.contains('hidden');
+      const resetOpen = !document.getElementById('reset-modal').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (browseOpen) closeBrowseModal();
+        if (resetOpen) closeResetModal();
+        return;
+      }
+      if (browseOpen || resetOpen) return;
+
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      } else if (isFlipped && e.key === '1') {
+        rateCard('again');
+      } else if (isFlipped && e.key === '2') {
+        rateCard('hard');
+      } else if (isFlipped && e.key === '3') {
+        rateCard('good');
+      } else if (isFlipped && e.key === '4') {
+        rateCard('easy');
+      } else if (e.key.toLowerCase() === 'z') {
+        undoLastAction();
+      }
+    });
+
+    // Close modals when clicking backdrop
+    document.getElementById('browse-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'browse-modal') closeBrowseModal();
+    });
+    document.getElementById('reset-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'reset-modal') closeResetModal();
+    });
+
+    // Initialize Application
+    window.onload = function () {
+      initTheme();
+      loadState();
+      renderFilterPills();
+      renderStage(false);
+    };
+  </script>
+</body>
+</html>
